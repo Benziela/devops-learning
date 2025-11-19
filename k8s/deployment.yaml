@@ -1,0 +1,88 @@
+# ============================================================================
+# Kubernetes Deployment Configuration
+# ============================================================================
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fastapi-hello
+  labels:
+    app: fastapi-hello
+    version: v1
+spec:
+  # Number of pod replicas
+  replicas: 3
+  
+  # Selector to match pods
+  selector:
+    matchLabels:
+      app: fastapi-hello
+  
+  # Rolling update strategy
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1        # Maximum number of pods that can be created above desired replicas
+      maxUnavailable: 1  # Maximum number of pods that can be unavailable during update
+  
+  # Pod template
+  template:
+    metadata:
+      labels:
+        app: fastapi-hello
+        version: v1
+    spec:
+      containers:
+      - name: fastapi
+        image: fastapi-hello:v1
+        imagePullPolicy: IfNotPresent  # Use local image in Minikube
+        
+        ports:
+        - containerPort: 8000
+          name: http
+          protocol: TCP
+        
+        # Environment variables
+        env:
+        - name: ENVIRONMENT
+          value: "production"
+        - name: VERSION
+          value: "1.0.0"
+        
+        # Resource limits
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "200m"
+        
+        # Liveness probe (is the app alive?)
+        livenessProbe:
+          httpGet:
+            path: /live
+            port: 8000
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 3
+          failureThreshold: 3
+        
+        # Readiness probe (is the app ready to receive traffic?)
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8000
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 3
+        
+        # Startup probe (give the app time to start)
+        startupProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 0
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 12  # 60 seconds to start (12 * 5s)

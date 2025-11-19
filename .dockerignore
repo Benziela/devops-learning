@@ -1,0 +1,70 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.venv/
+venv/
+ENV/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Documentation (for smaller image)
+*.md
+docs/
+lessons/
+
+# Git
+.git/
+.gitignore
+
+# CI/CD (not needed in image)
+.github/
+.gitlab-ci.yml
+
+# Tests (not needed in production)
+# tests/  # Commented out - needed for Dockerfile.dev
+pytest.ini
+
+# Development files
+Dockerfile.dev
+docker-compose.yml
+Makefile
+
+# Kubernetes manifests (not needed in image)
+k8s/
+helm/

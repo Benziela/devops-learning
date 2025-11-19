@@ -1,0 +1,11 @@
+# ============================================================================
+# ConfigMap - Store non-sensitive configuration
+# ============================================================================
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: fastapi-hello-config
+data:
+  ENVIRONMENT: "production"
+  LOG_LEVEL: "info"
+  APP_NAME: "FastAPI Hello World"

@@ -1,0 +1,23 @@
+# ============================================================================
+# Kubernetes Service Configuration
+# Exposes the application to be accessible
+# ============================================================================
+apiVersion: v1
+kind: Service
+metadata:
+  name: fastapi-hello
+  labels:
+    app: fastapi-hello
+spec:
+  type: NodePort  # Use NodePort for Minikube (accessible via minikube service)
+  selector:
+    app: fastapi-hello
+  ports:
+  - port: 80        # Service port
+    targetPort: 8000 # Container port
+    nodePort: 30080  # External port (30000-32767 range)
+    protocol: TCP
+    name: http
+  
+  # Session affinity (optional)
+  sessionAffinity: None
